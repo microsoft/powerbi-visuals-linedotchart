@@ -409,6 +409,17 @@ describe("LineDotChartTests", () => {
             expect(countSelfOverlaps(visualBuilder.secondYAxisTickText)).toBe(0);
         });
 
+        it("Y axis decimation keeps both endpoint ticks", () => {
+            applyAxisObjects(maxTextSize, noTitles);
+            visualBuilder.updateFlushAllD3Transitions(layoutDataView);
+
+            const tops: number[] = Array.from(visualBuilder.axis[1].querySelectorAll("g.tick"))
+                .map((tick: Element) => tick.getBoundingClientRect().top);
+            const plotHeight: number = visualBuilder.axis[1].querySelector(".domain").getBoundingClientRect().height;
+
+            expect(Math.max(...tops) - Math.min(...tops)).toBeGreaterThanOrEqual(plotHeight * 0.9);
+        });
+
         it("the second Y axis repeats the first at every text size", () => {
             [defaultTextSize, largeTextSize, maxTextSize].forEach((textSize: number) => {
                 applyAxisObjects(textSize, noTitles);

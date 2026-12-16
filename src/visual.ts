@@ -805,11 +805,15 @@ export class LineDotChart implements IVisual {
 
         const labels: any[] = properties.values;
         const keepLabels: boolean = labels && labels.length === tickValues.length;
-        const step: number = Math.ceil(tickValues.length / maxTicks);
         const keptValues: any[] = [];
         const keptLabels: any[] = [];
+        const keptCount: number = Math.max(1, Math.floor(maxTicks));
+        const lastIndex: number = tickValues.length - 1;
 
-        for (let index: number = 0; index < tickValues.length; index += step) {
+        // Evenly spaced indices that always include the first and the last tick.
+        for (let slot: number = 0; slot < keptCount; slot++) {
+            const index: number = keptCount === 1 ? 0 : Math.round(slot * lastIndex / (keptCount - 1));
+
             keptValues.push(tickValues[index]);
 
             if (keepLabels) {
