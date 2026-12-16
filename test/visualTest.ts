@@ -409,6 +409,19 @@ describe("LineDotChartTests", () => {
             expect(countSelfOverlaps(visualBuilder.secondYAxisTickText)).toBe(0);
         });
 
+        it("Y axis title is centred on the plot", () => {
+            applyAxisObjects(defaultTextSize, shortTitles);
+            visualBuilder.updateFlushAllD3Transitions(layoutDataView);
+
+            const yTitle: SVGTextElement = visualBuilder.axisTitles[1];
+            const titleBox: DOMRect = yTitle.getBoundingClientRect();
+            const domainBox: DOMRect = visualBuilder.axis[1].querySelector(".domain").getBoundingClientRect();
+            const titleCentre: number = titleBox.top + titleBox.height / 2;
+            const plotCentre: number = domainBox.top + domainBox.height / 2;
+
+            expect(Math.abs(titleCentre - plotCentre)).toBeLessThanOrEqual(2);
+        });
+
         it("Y axis decimation keeps both endpoint ticks", () => {
             applyAxisObjects(maxTextSize, noTitles);
             visualBuilder.updateFlushAllD3Transitions(layoutDataView);
