@@ -321,6 +321,28 @@ describe("LineDotChartTests", () => {
             expect(getClippedTexts(smallBuilder.tickText, rootRect)).toEqual([]);
         });
 
+        it("keeps the X axis title out of a visual that has no room for X tick labels", () => {
+            const textSizes: number[] = [30, 40, 50, 60];
+            let sawNoTickLabels: boolean = false;
+
+            textSizes.forEach((textSize: number) => {
+                const smallBuilder: LineDotChartBuilder = new LineDotChartBuilder(320, 150);
+
+                applyAxisObjects(textSize, ["X-AXIS-TITLE", "Y-AXIS-TITLE"]);
+                smallBuilder.updateFlushAllD3Transitions(layoutDataView);
+
+                const hasXTitle: boolean = smallBuilder.axisTitles
+                    .some((title: SVGTextElement) => title.textContent === "X-AXIS-TITLE");
+
+                if (smallBuilder.xAxisTickText.length === 0) {
+                    sawNoTickLabels = true;
+                    expect(hasXTitle).withContext(`text size ${textSize}`).toBeFalse();
+                }
+            });
+
+            expect(sawNoTickLabels).toBeTrue();
+        });
+
         it("legacy saved axis settings use the default text size", () => {
             const legacyDataView: DataView = new DeterministicLineDotChartData().getDataViewFromLegacyAxisSettings();
             visualBuilder.updateFlushAllD3Transitions(legacyDataView);

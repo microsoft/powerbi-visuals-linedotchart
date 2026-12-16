@@ -645,7 +645,7 @@ export class LineDotChart implements IVisual {
             xLabelBand = 0;
         }
 
-        this.renderXTitle = xTitleRequest > 0 && bottomBudget >= xLabelBand + xTitleRequest;
+        this.renderXTitle = this.renderXTickLabels && xTitleRequest > 0 && bottomBudget >= xLabelBand + xTitleRequest;
 
         const minLabelWidth: number = textMeasurementService.measureSvgTextWidth(yLabelProperties, LineDotChart.minLabelSample);
         const yTitleRequest: number = this.renderYTickLabels && ySettings.title.value ? titleBand : 0;
